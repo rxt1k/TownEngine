@@ -1,0 +1,514 @@
+{
+  "version": 1,
+  "id": "demo",
+  "title": "The Clock Rule",
+  "revision": 1,
+  "captionStyle": {
+    "enabled": true,
+    "uppercase": true,
+    "y": 0.76,
+    "size": 0.066,
+    "highlight": "#ffdf68"
+  },
+  "cast": {
+    "milo": {
+      "name": "Milo",
+      "skin": "#d5a176",
+      "shirt": "#d7792e",
+      "pants": "#31475d",
+      "hair": "#392923",
+      "hairStyle": "swept",
+      "outfit": "hoodie",
+      "face": "neutral",
+      "accessory": "none"
+    },
+    "june": {
+      "name": "June",
+      "skin": "#9f6547",
+      "shirt": "#4b9b83",
+      "pants": "#d2bc97",
+      "hair": "#302329",
+      "hairStyle": "bob",
+      "outfit": "jacket",
+      "face": "smile",
+      "accessory": "none"
+    },
+    "eli": {
+      "name": "Eli",
+      "skin": "#f0c6a3",
+      "shirt": "#5278a6",
+      "pants": "#303c48",
+      "hair": "#52372d",
+      "hairStyle": "cap",
+      "outfit": "shirt",
+      "face": "smug",
+      "accessory": "none"
+    },
+    "ava": {
+      "name": "Ava",
+      "skin": "#bd825b",
+      "shirt": "#a65f81",
+      "pants": "#334659",
+      "hair": "#352831",
+      "hairStyle": "ponytail",
+      "outfit": "sweater",
+      "face": "neutral",
+      "accessory": "glasses"
+    },
+    "cook": {
+      "name": "Sam",
+      "skin": "#e4b78a",
+      "shirt": "#ded5c1",
+      "pants": "#65534a",
+      "hair": "#4b342b",
+      "hairStyle": "short",
+      "outfit": "apron",
+      "face": "smile",
+      "accessory": "none"
+    },
+    "elder": {
+      "name": "Rosa",
+      "skin": "#ab7553",
+      "shirt": "#776e9b",
+      "pants": "#b5a995",
+      "hair": "#b6afa2",
+      "hairStyle": "curly",
+      "outfit": "sweater",
+      "face": "smile",
+      "accessory": "glasses"
+    },
+    "guard": {
+      "name": "Robin",
+      "skin": "#c99776",
+      "shirt": "#3a5872",
+      "pants": "#303e4b",
+      "hair": "#392d28",
+      "hairStyle": "cap",
+      "outfit": "uniform",
+      "face": "determined",
+      "accessory": "none"
+    },
+    "kid": {
+      "name": "Charlie",
+      "skin": "#e0b18b",
+      "shirt": "#e1be54",
+      "pants": "#5e7788",
+      "hair": "#583c30",
+      "hairStyle": "beanie",
+      "outfit": "hoodie",
+      "face": "happy",
+      "accessory": "none",
+      "scale": 0.83
+    }
+  },
+  "scenes": [
+    {
+      "id": "cafe",
+      "place": "cafe",
+      "mood": "warm",
+      "duration": 6,
+      "narration": "In this town, everyone got one minute to make a wish.",
+      "actors": [
+        {
+          "id": "hero",
+          "character": "milo",
+          "at": [
+            -0.85,
+            0,
+            0.2
+          ],
+          "yaw": 12,
+          "actions": [
+            {
+              "start": 0,
+              "end": 1.5,
+              "action": "talk"
+            },
+            {
+              "start": 1.7,
+              "end": 3.7,
+              "action": "point"
+            },
+            {
+              "start": 4.1,
+              "end": 5.9,
+              "action": "think"
+            }
+          ],
+          "faces": [
+            {
+              "start": 0,
+              "end": 3.6,
+              "face": "smile"
+            },
+            {
+              "start": 3.6,
+              "end": 6,
+              "face": "worried"
+            }
+          ]
+        },
+        {
+          "id": "friend",
+          "character": "june",
+          "at": [
+            1.05,
+            0,
+            -0.15
+          ],
+          "yaw": -15,
+          "actions": [
+            {
+              "start": 0.4,
+              "end": 2.9,
+              "action": "phone"
+            },
+            {
+              "start": 3.2,
+              "end": 5.8,
+              "action": "nod"
+            }
+          ],
+          "props": [
+            {
+              "start": 0,
+              "end": 2.9,
+              "prop": "phone"
+            }
+          ]
+        },
+        {
+          "id": "barista",
+          "character": "cook",
+          "at": [
+            1,
+            0,
+            -3.8
+          ],
+          "yaw": 0,
+          "idle": "work"
+        },
+        {
+          "id": "customer",
+          "character": "ava",
+          "at": [
+            -3.4,
+            0,
+            -1
+          ],
+          "yaw": 55,
+          "idle": "eat",
+          "props": [
+            {
+              "start": 0,
+              "end": 6,
+              "prop": "coffee"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "effects": [
+        {
+          "start": 3.8,
+          "end": 5.1,
+          "type": "sticker",
+          "actor": "hero",
+          "text": "60s",
+          "color": "#ffdf68"
+        }
+      ],
+      "shots": [
+        {
+          "start": 0,
+          "end": 1.4,
+          "size": "medium",
+          "move": "pull",
+          "focus": [
+            "hero"
+          ],
+          "angle": 12,
+          "why": "Readable hero in hook"
+        },
+        {
+          "start": 1.4,
+          "end": 6,
+          "size": "player",
+          "move": "orbit",
+          "focus": [
+            "hero",
+            "friend"
+          ],
+          "angle": 2,
+          "why": "Reveal friends and cafe"
+        }
+      ]
+    },
+    {
+      "id": "park",
+      "place": "park",
+      "mood": "golden",
+      "duration": 6,
+      "narration": "But Milo wished for everyone else's dreams to come true.",
+      "actors": [
+        {
+          "id": "hero",
+          "character": "milo",
+          "at": [
+            -0.95,
+            0,
+            0.2
+          ],
+          "yaw": 10,
+          "actions": [
+            {
+              "start": 0,
+              "end": 2.5,
+              "action": "talk"
+            },
+            {
+              "start": 2.6,
+              "end": 5.9,
+              "action": "give"
+            }
+          ],
+          "faces": [
+            {
+              "start": 0,
+              "end": 6,
+              "face": "smile"
+            }
+          ],
+          "props": [
+            {
+              "start": 2.4,
+              "end": 6,
+              "prop": "gift"
+            }
+          ]
+        },
+        {
+          "id": "friend",
+          "character": "june",
+          "at": [
+            1,
+            0,
+            -0.2
+          ],
+          "yaw": -20,
+          "actions": [
+            {
+              "start": 2.9,
+              "end": 4.2,
+              "action": "shock"
+            },
+            {
+              "start": 4.2,
+              "end": 6,
+              "action": "cheer"
+            }
+          ],
+          "faces": [
+            {
+              "start": 0,
+              "end": 2.9,
+              "face": "neutral"
+            },
+            {
+              "start": 2.9,
+              "end": 4.2,
+              "face": "surprised"
+            },
+            {
+              "start": 4.2,
+              "end": 6,
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "id": "extra",
+          "character": "elder",
+          "at": [
+            -3.7,
+            0,
+            -1.1
+          ],
+          "yaw": 25,
+          "idle": "lookaround"
+        }
+      ],
+      "props": [],
+      "effects": [
+        {
+          "start": 3.4,
+          "end": 5.3,
+          "type": "spark",
+          "actor": "friend",
+          "color": "#f8da85"
+        }
+      ],
+      "shots": [
+        {
+          "start": 0,
+          "end": 3.8,
+          "size": "player",
+          "move": "push",
+          "focus": [
+            "hero",
+            "friend"
+          ],
+          "angle": 4,
+          "why": "Show the gift and reaction together"
+        },
+        {
+          "start": 3.8,
+          "end": 6,
+          "size": "medium",
+          "move": "hold",
+          "focus": [
+            "friend"
+          ],
+          "angle": -18,
+          "why": "Hold on emotional payoff"
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "w": "In",
+      "s": 0.1,
+      "e": 0.25522727272727275,
+      "group": 0
+    },
+    {
+      "w": "this",
+      "s": 0.25522727272727275,
+      "e": 0.5656818181818182,
+      "group": 0
+    },
+    {
+      "w": "town,",
+      "s": 0.5656818181818182,
+      "e": 0.95375,
+      "group": 0
+    },
+    {
+      "w": "everyone",
+      "s": 0.95375,
+      "e": 1.574659090909091,
+      "group": 1
+    },
+    {
+      "w": "got",
+      "s": 1.574659090909091,
+      "e": 1.8075,
+      "group": 1
+    },
+    {
+      "w": "one",
+      "s": 1.8075,
+      "e": 2.0403409090909093,
+      "group": 1
+    },
+    {
+      "w": "minute",
+      "s": 2.0403409090909093,
+      "e": 2.5060227272727276,
+      "group": 1
+    },
+    {
+      "w": "to",
+      "s": 2.5060227272727276,
+      "e": 2.6612500000000003,
+      "group": 2
+    },
+    {
+      "w": "make",
+      "s": 2.6612500000000003,
+      "e": 2.971704545454546,
+      "group": 2
+    },
+    {
+      "w": "a",
+      "s": 2.971704545454546,
+      "e": 3.1269318181818186,
+      "group": 2
+    },
+    {
+      "w": "wish.",
+      "s": 3.1269318181818186,
+      "e": 3.5150000000000006,
+      "group": 2
+    },
+    {
+      "w": "But",
+      "s": 6.1,
+      "e": 6.337717391304348,
+      "group": 3
+    },
+    {
+      "w": "Milo",
+      "s": 6.337717391304348,
+      "e": 6.654673913043478,
+      "group": 3
+    },
+    {
+      "w": "wished",
+      "s": 6.654673913043478,
+      "e": 7.130108695652174,
+      "group": 3
+    },
+    {
+      "w": "for",
+      "s": 7.130108695652174,
+      "e": 7.367826086956522,
+      "group": 3
+    },
+    {
+      "w": "everyone",
+      "s": 7.367826086956522,
+      "e": 8.001739130434784,
+      "group": 4
+    },
+    {
+      "w": "else's",
+      "s": 8.001739130434784,
+      "e": 8.397934782608697,
+      "group": 4
+    },
+    {
+      "w": "dreams",
+      "s": 8.397934782608697,
+      "e": 8.873369565217393,
+      "group": 4
+    },
+    {
+      "w": "to",
+      "s": 8.873369565217393,
+      "e": 9.031847826086958,
+      "group": 4
+    },
+    {
+      "w": "come",
+      "s": 9.031847826086958,
+      "e": 9.34880434782609,
+      "group": 5
+    },
+    {
+      "w": "true.",
+      "s": 9.34880434782609,
+      "e": 9.745000000000003,
+      "group": 5
+    }
+  ],
+  "audio": [
+    {
+      "file": "demo-voice-1798364904403.wav",
+      "start": 0,
+      "volume": 1
+    }
+  ],
+  "notes": "Original demonstration story. No third-party music."
+}

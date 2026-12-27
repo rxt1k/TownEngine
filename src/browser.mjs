@@ -1,0 +1,24 @@
+import fs from 'node:fs/promises';
+import {existsSync} from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import http from 'node:http';
+import {spawn} from 'node:child_process';
+import {ROOT} from './project.mjs';
+export const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+export function chromePath(){let choices=[process.env.TOWN_CHROME,process.env.PROGRAMFILES&&path.join(process.env.PROGRAMFILES,'Google/Chrome/Application/chrome.exe'),process.env['PROGRAMFILES(X86)']&&path.join(process.env['PROGRAMFILES(X86)'],'Microsoft/Edge/Application/msedge.exe'),process.env.LOCALAPPDATA&&path.join(process.env.LOCALAPPDATA,'Google/Chrome/Application/chrome.exe'),'/usr/bin/chromium','/usr/bin/chromium-browser','/usr/bin/google-chrome','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];return choices.find(x=>x&&existsSync(x))}
+export const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4','.wav':'audio/wav','.txt':'text/plain; charset=utf-8'};
+export async function webFile(req,res){let u=new URL(req.url,'http://127.0.0.1');let name=decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname);let base=path.join(ROOT,'web'),f=path.resolve(base,'.'+name);if(!f.startsWith(base+path.sep)){res.writeHead(403).end();return}try{let data=await fs.readFile(f);res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'}).end(data)}catch{res.writeHead(404).end('Not found')}}
+export async function startBrowser(){
+ let exe=chromePath();if(!exe)throw Error('Chrome/Chromium/Edge not found. Set TOWN_CHROME to its absolute executable path.');
+ let server=http.createServer((req,res)=>webFile(req,res).catch(()=>res.writeHead(500).end()));await new Promise(r=>server.listen(0,'127.0.0.1',r));let port=server.address().port;
+ let tmp=await fs.mkdtemp(path.join(os.tmpdir(),'townengine-'));let args=['--headless=new','--remote-debugging-port=0','--remote-debugging-address=127.0.0.1','--user-data-dir='+tmp,'--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-extensions','--disable-dev-shm-usage','--mute-audio','--window-size=800,900','--enable-webgl','--enable-unsafe-swiftshader'];if(process.env.TOWN_SOFTWARE==='1')args.push('--use-angle=swiftshader');if(process.env.TOWN_NO_SANDBOX==='1')args.push('--no-sandbox');args.push('about:blank');let child=spawn(exe,args,{stdio:['ignore','ignore','pipe']});let stderr='';child.stderr.on('data',b=>stderr=(stderr+b).slice(-6000));let launchError;child.on('error',e=>launchError=e);
+ let ws;const close=async()=>{try{ws?.close()}catch{}child.kill();server.close();await sleep(200);try{await fs.rm(tmp,{recursive:true,force:true})}catch{}};
+ try{let addr;for(let i=0;i<160;i++){if(launchError)throw launchError;if(child.exitCode!==null)throw Error('Chrome exited: '+stderr);try{addr=(await fs.readFile(path.join(tmp,'DevToolsActivePort'),'utf8')).split('\n')[0];break}catch{await sleep(100)}}if(!addr)throw Error('Chrome debugging port timed out: '+stderr);
+ let tabs=await (await fetch('http://127.0.0.1:'+addr+'/json/list')).json();let target=tabs.find(t=>t.type==='page');ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise((r,j)=>{ws.addEventListener('open',r,{once:true});ws.addEventListener('error',j,{once:true})});let seq=0,pending=new Map();ws.addEventListener('message',e=>{let m=JSON.parse(e.data),p=pending.get(m.id);if(p){clearTimeout(p.timer);pending.delete(m.id);if(m.error)p.reject(Error(m.error.message));else p.resolve(m.result)}});ws.addEventListener('close',()=>{for(let p of pending.values()){clearTimeout(p.timer);p.reject(Error('Chrome connection closed'))}pending.clear()});
+ const send=(method,params={})=>new Promise((resolve,reject)=>{let id=++seq;let timer=setTimeout(()=>{pending.delete(id);reject(Error(method+' timed out'))},120000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params}))});
+ const evaluate=async expression=>{let res=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(res.exceptionDetails)throw Error(res.exceptionDetails.exception?.description||res.exceptionDetails.text);return res.result.value};
+ await send('Page.enable');await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/render.html'});let ready=false;for(let i=0;i<100;i++){try{if(await evaluate('window.ready===true')){ready=true;break}}catch{}await sleep(100)}if(!ready)throw Error('Render page failed to load');
+ return {evaluate,close,init:(p,w,h,s)=>evaluate('window.initRender('+JSON.stringify(p)+','+w+','+h+','+s+')'),frame:(t,format='png',captions=true)=>evaluate('window.renderFrame('+t+','+JSON.stringify(format)+','+captions+')')};
+ }catch(e){await close();throw e}
+}

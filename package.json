@@ -1,0 +1,1 @@
+{"name":"townengine","version":"1.0.0","private":true,"type":"module","description":"Local procedural 3D story-animation studio and MCP server","engines":{"node":">=22"},"scripts":{"start":"node src/server.mjs","mcp":"node src/mcp.mjs","test":"node --test tests/*.test.mjs","doctor":"node src/cli.mjs doctor","demo":"node src/cli.mjs demo","render":"node src/cli.mjs render"}}

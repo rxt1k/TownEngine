@@ -1,0 +1,43 @@
+{
+  "id": "job-1798364921827-ac5b62d8",
+  "projectId": "demo",
+  "type": "render",
+  "revision": 1,
+  "created": "2026-12-27T09:48:41.828Z",
+  "state": "complete",
+  "percent": 100,
+  "frame": 288,
+  "total": 288,
+  "phase": "complete",
+  "result": {
+    "video": "C:\\Users\\DELL\\Downloads\\TownEngine\\outputs\\job-1798364921827-ac5b62d8\\town-video.mp4",
+    "quality": "C:\\Users\\DELL\\Downloads\\TownEngine\\outputs\\job-1798364921827-ac5b62d8\\quality-report.json",
+    "report": {
+      "resolution": "540x960",
+      "fps": 24,
+      "renderSeconds": 15.954,
+      "duration": 12,
+      "framesSampled": 24,
+      "peopleInFrame": {
+        "zero": 0,
+        "one": 0.2916666666666667,
+        "twoOrMore": 0.7083333333333334
+      },
+      "closeupShare": 0.25,
+      "frontFacingShare": 1,
+      "blockedSamples": 0,
+      "movingCameraShare": 0.8166666666666668,
+      "medianShotSeconds": 3.8,
+      "audioTracks": 1,
+      "validationWarnings": [],
+      "warnings": [],
+      "note": "Composition is sampled geometrically; stills and playback review are required. Timing quality, dialogue performance and social overlay safety are not automatically guaranteed.",
+      "renderRange": {
+        "start": 0,
+        "end": 12
+      },
+      "actualDuration": 12
+    }
+  },
+  "finished": "2026-12-27T09:48:57.972Z"
+}

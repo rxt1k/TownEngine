@@ -1,0 +1,26 @@
+{
+  "resolution": "540x960",
+  "fps": 24,
+  "renderSeconds": 15.954,
+  "duration": 12,
+  "framesSampled": 24,
+  "peopleInFrame": {
+    "zero": 0,
+    "one": 0.2916666666666667,
+    "twoOrMore": 0.7083333333333334
+  },
+  "closeupShare": 0.25,
+  "frontFacingShare": 1,
+  "blockedSamples": 0,
+  "movingCameraShare": 0.8166666666666668,
+  "medianShotSeconds": 3.8,
+  "audioTracks": 1,
+  "validationWarnings": [],
+  "warnings": [],
+  "note": "Composition is sampled geometrically; stills and playback review are required. Timing quality, dialogue performance and social overlay safety are not automatically guaranteed.",
+  "renderRange": {
+    "start": 0,
+    "end": 12
+  },
+  "actualDuration": 12
+}

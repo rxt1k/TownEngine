@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {validate,emptyProject,newScene,resolveWord} from '../src/project.mjs';import {definitions} from '../src/tools.mjs';
+test('demo has valid schema',async()=>{let p=JSON.parse(await fs.readFile(new URL('../examples/demo.json',import.meta.url),'utf8'));assert.deepEqual(validate(p).errors,[]);assert.equal(validate(p).duration,12);assert.ok(resolveWord(p,'town'))});
+test('valid new scene; invalid gap rejected',()=>{let p=emptyProject('sample');p.scenes=[newScene({id:'one',duration:5})];assert.deepEqual(validate(p).errors,[]);p.scenes[0].shots[0].end=4;assert.ok(validate(p).errors.length)});
+test('MCP tool names unique',()=>assert.equal(new Set(definitions.map(d=>d.name)).size,definitions.length));
