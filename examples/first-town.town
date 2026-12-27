@@ -1,0 +1,42 @@
+TownScript 1
+project clock-rule "The clock rule"
+voice am_michael backend=kokoro speed=1.03 lang=en-us
+captions on highlight=#ffdf68 y=0.74 size=0.066
+cast hero leo shirt=#39a9e2
+cast friend maya
+cast baker baker
+scene market bakery warm 6
+  narrate "In this town, everyone got one minute to make a wish."
+  actor hero hero -0.85,0,0.15 yaw=10
+  actor friend friend 0.9,0,-0.2 yaw=-15 idle=phone
+  actor shopkeeper baker 1,0,-3.7 idle=work
+  act hero 0 2 talk
+  act hero 2 4 point
+  face hero 3 6 worried
+  hold friend 0 3 phone
+  camera 0 1.5 medium pull hero angle=10 why="Hook: show the narrator"
+  camera 1.5 6 player orbit hero,friend angle=0 why="Reveal the town rule"
+  effect 3.8 5 sticker actor=hero text="60s" color=#ffdf68
+  sfx room 0 0.1 6
+  sfx clock 3.8 0.37
+  sfx pop 4.05 0.26
+end
+scene wish forest golden 6
+  narrate "But Leo wished for everyone else's dreams to come true."
+  actor hero hero -0.85,0,0.2 yaw=12
+  actor friend friend 1,0,-0.2 yaw=-18
+  actor witness elder -3,0,-1 idle=lookaround
+  act hero 0 2 talk
+  act hero 2.5 6 give
+  hold hero 2.5 6 gift
+  act friend 2.9 4 shock
+  act friend 4 6 cheer
+  face friend 2.9 4 surprised
+  face friend 4 6 happy
+  effect 3.3 5.2 spark actor=friend color=#ffdd82
+  camera 0 3.8 player push hero,friend angle=4 why="Show the gift and reaction"
+  camera 3.8 6 medium hold friend angle=-18 why="Hold on payoff"
+  sfx birds 0 0.14 6
+  sfx whoosh 2.5 0.21
+  sfx sparkle 3.4 0.32
+end

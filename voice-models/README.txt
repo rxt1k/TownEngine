@@ -1,0 +1,1 @@
+Run setup_voice.py once. It downloads official kokoro-v1.0.onnx and voices-v1.0.bin. These large files and the virtual environment are not bundled. License and model information: https://github.com/thewh1teagle/kokoro-onnx and https://huggingface.co/hexgrad/Kokoro-82M

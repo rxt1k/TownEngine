@@ -36,3 +36,54 @@ export const LIGHT={
  cold:{sky:'#a7c2d2',ground:'#a4b5bd',ambient:.64,sun:'#d9edff',strength:.48,dir:[-4,9,6]},
  danger:{sky:'#6b494e',ground:'#917578',ambient:.47,sun:'#ff937d',strength:.65,dir:[-4,8,5]}
 };
+// TownEngine 2: original stock cast and extra set anchors (no catalog imports).
+HAIR.push('spiky','long','braids','bun','top_hat','chef_hat','helmet','rain_hat','sidepart','afro');
+OUTFITS.push('striped','plaid','suit','scrubs','overalls','raincoat','sport','space','winter','shorts');
+PROPS.push('backpack','pizza','ball','umbrella','camera','flower','parcel','clipboard','trophy','flashlight','basket','shopping_cart');
+export const SFX=['pop','whoosh','impact','footstep','door','bell','clock','sparkle','cash','phone','button','splash','wind','rain','birds','crowd','traffic','room','heartbeat','alarm','paper','clap','jump','laugh_sting','error','success'];
+const preset=(name,skin,shirt,pants,hair,hairStyle,outfit,extra={})=>({name,skin,shirt,pants,hair,hairStyle,outfit,face:'smile',accessory:'none',...extra});
+Object.assign(CAST,{
+  leo:preset('Leo','#e5b48a','#369ace','#293d52','#573421','spiky','shirt'),
+  zara:preset('Zara','#cc9474','#9465c4','#35405d','#37252a','long','hoodie'),
+  finn:preset('Finn','#efc9a1','#e0a634','#34485e','#a37342','sidepart','striped'),
+  maya:preset('Maya','#ac704f','#df6b80','#4f7d9c','#29212a','braids','shorts'),
+  noa:preset('Noa','#bd885f','#4fba6f','#304253','#342620','afro','hoodie'),
+  luma:preset('Luma','#f0bc90','#9e8dea','#ede7db','#d4ac70','long','dress'),
+  baker:preset('Baker','#d4a17a','#f5eee0','#494d57','#5a4634','chef_hat','apron'),
+  doctor:preset('Dr. Ellis','#bf8d6b','#e6efec','#427985','#49362c','short','scrubs'),
+  nurse:preset('Nurse Tess','#e4ae8a','#72b7b2','#497b8c','#9c623e','bun','scrubs'),
+  mister:preset('Mr. Vale','#c68f6a','#333c48','#29313a','#635349','sidepart','suit',{accessory:'glasses'}),
+  mayor:preset('Mayor Rowan','#dfb48b','#735a9a','#343344','#584a39','top_hat','suit'),
+  mechanic:preset('Mika','#a76c50','#dc854c','#3d5878','#2d2727','cap','overalls'),
+  athlete:preset('Ash','#d59971','#d85a4e','#333d48','#442922','spiky','sport'),
+  artist:preset('Indi','#e4b79b','#408b83','#454750','#9b514b','beanie','plaid'),
+  courier:preset('Pax','#cda47e','#e4b344','#38495c','#4a352c','cap','uniform'),
+  explorer:preset('Rio','#d4a174','#d47b49','#5c594c','#513529','rain_hat','raincoat'),
+  astronaut:preset('Sky','#e9b991','#e7e9df','#e1e5e0','#5d4735','helmet','space'),
+  coach:preset('Coach Max','#b9815e','#487ab7','#344454','#2c2421','short','sport'),
+  grandma:preset('Gran Kira','#e1b58e','#8879b4','#57506a','#b5ada4','bun','plaid',{accessory:'glasses'}),
+  grandpa:preset('Grandpa Sol','#cb9d78','#71835e','#62574c','#b4a99a','sidepart','sweater',{accessory:'glasses'}),
+  snowkid:preset('Skye','#e4b892','#357f96','#40516d','#443538','beanie','winter',{scale:.88}),
+  farmer:preset('Oak','#c58d65','#779456','#6e7565','#493723','rain_hat','overalls'),
+  barista:preset('Wren','#c69273','#637d9c','#524b53','#392a29','braids','apron'),
+  detective:preset('Detective Reed','#e0b28b','#a58661','#514638','#3f3028','sidepart','jacket'),
+  musician:preset('Aria','#ab7959','#e67a9b','#373946','#37272d','afro','plaid'),
+  teacher:preset('Ms. Saffron','#e2b695','#efdcaa','#445162','#613c2e','bun','suit'),
+  firefighter:preset('Ember','#af7c5a','#df9f35','#41474f','#372625','helmet','uniform'),
+  surfer:preset('Cove','#d3a17c','#31b5bb','#f0bc75','#aa7239','swept','shorts'),
+});
+Object.assign(PLACES,{
+ plaza:{description:'Town square, fountain, clock tower, civic buildings and planters',anchors:{center:[0,0,0],fountain:[0,0,-2.7],steps:[0,0,-4.1],bench:[-3,0,-1],market:[3,0,-1]}},
+ hospital:{description:'Medical reception and examination film set with bed, monitor, chairs and privacy curtain',anchors:{center:[0,0,0],bed:[-2.7,0,-1.7],reception:[3.2,0,-2],doctor:[0,0,-1],door:[4,0,1]}},
+ bakery:{description:'Bakery with pastry case, racks, oven and counter',anchors:{center:[0,0,0],counter:[0,0,-2.5],oven:[3,0,-3.4],queue:[-1.5,0,0]}},
+ cinema:{description:'Movie theater with rows of seats, stage, projection screen and aisle',anchors:{center:[0,0,0],screen:[0,0,-3.6],aisle:[1,0,-.4],row:[-3,0,0]}},
+ warehouse:{description:'Industrial packing floor with shelves, parcel crates and loading gate',anchors:{center:[0,0,0],loading:[2.5,0,-2],crates:[-3,0,-2],desk:[3,0,1]}},
+ beach:{description:'Sunny coast, sand, sea, umbrellas, palms and beach hut',anchors:{center:[0,0,0],shore:[0,0,-3],hut:[-4,0,-1.5],umbrella:[3,0,-1]}},
+ forest:{description:'Bright blocky woodland clearing with rocky cliffs, pines, flowers and trail',anchors:{center:[0,0,0],trail:[1,0,-2],rock:[-3,0,-2],tree:[4,0,-2]}},
+ playground:{description:'Playground with swings, slide, colorful climbing frame and benches',anchors:{center:[0,0,0],swings:[-3,0,-1.8],slide:[3,0,-1.8],bench:[-4,0,1]}},
+ library:{description:'Reading room with bookshelves, study desks, window and librarian counter',anchors:{center:[0,0,0],desk:[-2,0,-1],shelf:[3,0,-2],counter:[0,0,-3]}},
+ diner:{description:'Retro restaurant with booths, tables, counter and soda cups',anchors:{center:[0,0,0],booth:[-3,0,-1.6],counter:[0,0,-2.7],table:[3,0,-.8]}},
+ farm:{description:'Farm field, barn, fences, vegetable rows and hay bales',anchors:{center:[0,0,0],barn:[0,0,-3.7],field:[3,0,-1],gate:[-3,0,-1]}},
+ rooftop:{description:'Urban rooftop, skyline, water tank, vents and parapet',anchors:{center:[0,0,0],edge:[0,0,-3],tank:[-3,0,-2],vent:[3,0,-1]}},
+});
+LIGHT.day={...LIGHT.day,sky:'#89c8ee',ambient:.68,strength:.72,sun:'#fff6e2'};

@@ -3,7 +3,7 @@ import {buildPlace,prop} from './world.mjs';
 import {actorState,drawActor,anchor,active} from './actor.mjs';
 import {LIGHT,CAST} from './catalog.mjs';
 import {clamp,smooth,mix,lerp,add,sub,norm,rad,T,M,RY,S} from './math.mjs';
-const SHOT={player:[6.2,3.7,1.43,48],wide:[9,4.7,1.55,55],full:[5.4,2.7,1.38,44],medium:[3.8,2.4,1.73,43],close:[2.55,2.22,2.14,36],insert:[2.3,1.8,1.05,39],drone:[12,9,1.1,55]};
+const SHOT={player:[6.2,3.7,1.43,48],wide:[9,4.7,1.55,55],full:[5.4,2.7,1.38,44],medium:[4.55,2.55,1.67,44],close:[2.55,2.22,2.14,36],insert:[2.3,1.8,1.05,39],drone:[12,9,1.1,55]};
 const segmentBox=(a,b,box)=>{let lo=0,hi=1;for(let i=0;i<3;i++){let d=b[i]-a[i];if(Math.abs(d)<1e-6){if(a[i]<box.min[i]||a[i]>box.max[i])return false;continue}let x=(box.min[i]-a[i])/d,y=(box.max[i]-a[i])/d;if(x>y)[x,y]=[y,x];lo=Math.max(lo,x);hi=Math.min(hi,y);if(lo>hi)return false}return true};
 export function cameraFor(scene,states,t,blockers=[],aspect=9/16){
  let shot=active(scene.shots,t)||scene.shots.at(-1);let u=smooth(clamp((t-shot.start)/(shot.end-shot.start))),lookup=Object.fromEntries(states.map(x=>[x.id,x]));
@@ -32,7 +32,7 @@ export class TownEngine{
  resize(w,h){if(this.output.width!==w||this.output.height!==h){this.canvas.width=this.output.width=w;this.canvas.height=this.output.height=h}}
  frame(time,{captions=true}={}){
  let p=this.project,{scene,offset,t,index}=locate(p,time),key=scene.place+'-'+scene.mood;if(!this.cache.has(key))this.cache.set(key,buildPlace(scene.place,scene.mood));let set=this.cache.get(key),dyn=new Scene();
- let states=scene.actors.map(a=>actorState(scene,a,t,p.cast));for(let a of states)drawActor(dyn,a);
+ let states=scene.actors.map(a=>actorState(scene,a,t,p.cast));for(let a of states){if(p.words?.length&&a.talking)a.talking=p.words.some(w=>time>=w.s&&time<w.e);drawActor(dyn,a);}
  for(let obj of scene.props||[]){if(t>=(obj.start??0)&&t<(obj.end??scene.duration)){let at=anchor(scene,obj.at);prop(dyn,obj.prop,M(T(...at),RY(rad(obj.yaw||0)),S(obj.scale||1,obj.scale||1,obj.scale||1)),obj.color)}}
  for(let f of scene.effects||[]){if(t<f.start||t>f.end)continue;let a=states.find(x=>x.id===f.actor),pos=a?.pos||anchor(scene,f.at||[0,0,0]);if(f.type==='spark'||f.type==='vanish'){let k=clamp((t-f.start)/(f.end-f.start));if(f.type==='vanish'&&k<.2)continue;for(let i=0;i<18;i++){let phi=i*2.399,rr=(.3+k*1.8)*(i%3+1)/3;dyn.round([pos[0]+Math.cos(phi)*rr,pos[1]+.9+Math.sin(i*6)*k+.8*k,pos[2]+Math.sin(phi)*rr],[.13*(1-k)+.02,.13*(1-k)+.02,.13*(1-k)+.02],f.color||'#f8d37a',undefined,[k*4,i,k*2],.9)}}}
  let camera=cameraFor(scene,states,t,set.blockers,this.canvas.width/this.canvas.height);

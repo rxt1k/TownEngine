@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "id": "story-1798365739484",
+  "title": "My town story",
+  "revision": 2,
+  "captionStyle": {
+    "enabled": true,
+    "uppercase": true,
+    "y": 0.75,
+    "size": 0.066,
+    "highlight": "#ffdd62"
+  },
+  "cast": {
+    "milo": {
+      "name": "Milo",
+      "skin": "#d5a176",
+      "shirt": "#d7792e",
+      "pants": "#31475d",
+      "hair": "#392923",
+      "hairStyle": "swept",
+      "outfit": "hoodie",
+      "face": "neutral",
+      "accessory": "none"
+    },
+    "june": {
+      "name": "June",
+      "skin": "#9f6547",
+      "shirt": "#4b9b83",
+      "pants": "#d2bc97",
+      "hair": "#302329",
+      "hairStyle": "bob",
+      "outfit": "jacket",
+      "face": "smile",
+      "accessory": "none"
+    },
+    "eli": {
+      "name": "Eli",
+      "skin": "#f0c6a3",
+      "shirt": "#5278a6",
+      "pants": "#303c48",
+      "hair": "#52372d",
+      "hairStyle": "cap",
+      "outfit": "shirt",
+      "face": "smug",
+      "accessory": "none"
+    },
+    "ava": {
+      "name": "Ava",
+      "skin": "#bd825b",
+      "shirt": "#a65f81",
+      "pants": "#334659",
+      "hair": "#352831",
+      "hairStyle": "ponytail",
+      "outfit": "sweater",
+      "face": "neutral",
+      "accessory": "glasses"
+    },
+    "cook": {
+      "name": "Sam",
+      "skin": "#e4b78a",
+      "shirt": "#ded5c1",
+      "pants": "#65534a",
+      "hair": "#4b342b",
+      "hairStyle": "short",
+      "outfit": "apron",
+      "face": "smile",
+      "accessory": "none"
+    },
+    "elder": {
+      "name": "Rosa",
+      "skin": "#ab7553",
+      "shirt": "#776e9b",
+      "pants": "#b5a995",
+      "hair": "#b6afa2",
+      "hairStyle": "curly",
+      "outfit": "sweater",
+      "face": "smile",
+      "accessory": "glasses"
+    },
+    "guard": {
+      "name": "Robin",
+      "skin": "#c99776",
+      "shirt": "#3a5872",
+      "pants": "#303e4b",
+      "hair": "#392d28",
+      "hairStyle": "cap",
+      "outfit": "uniform",
+      "face": "determined",
+      "accessory": "none"
+    },
+    "kid": {
+      "name": "Charlie",
+      "skin": "#e0b18b",
+      "shirt": "#e1be54",
+      "pants": "#5e7788",
+      "hair": "#583c30",
+      "hairStyle": "beanie",
+      "outfit": "hoodie",
+      "face": "happy",
+      "accessory": "none",
+      "scale": 0.83
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "place": "school",
+      "mood": "day",
+      "duration": 6,
+      "narration": "",
+      "actors": [
+        {
+          "id": "actor-1",
+          "character": "cook",
+          "at": "center",
+          "yaw": 0,
+          "idle": "idle",
+          "actions": [],
+          "faces": [],
+          "props": [],
+          "positions": [],
+          "turns": []
+        }
+      ],
+      "props": [],
+      "effects": [],
+      "shots": [
+        {
+          "start": 0,
+          "end": 6,
+          "size": "player",
+          "move": "push",
+          "focus": [
+            "actor-1"
+          ],
+          "angle": 0,
+          "why": "Establish location"
+        }
+      ]
+    }
+  ],
+  "words": [],
+  "audio": [],
+  "notes": ""
+}

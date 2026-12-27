@@ -21,8 +21,8 @@ in vec3 pos;in vec3 normal;in vec4 mat;in vec4 shadowPos;
 uniform sampler2D shadow;uniform vec3 sun;uniform vec3 sunColor;uniform vec3 sky;uniform vec3 eye;uniform float ambient;uniform float strength;uniform float shadowSize;
 out vec4 frag;
 void main(){vec3 n=normalize(normal);float diff=max(dot(n,sun),0.);vec3 q=shadowPos.xyz/shadowPos.w*.5+.5;float sh=1.;
-if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.&&q.z<1.){sh=0.;float bias=max(.0035,.008*(1.-diff));for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){float d=texture(shadow,q.xy+vec2(float(i),float(j))/shadowSize).r;sh+=q.z-bias<=d?1.:.18;}sh/=9.;}
-float hemi=.92+.08*n.y;vec3 lit=mat.rgb*(ambient*hemi+strength*diff*sh*sunColor)+vec3(.025)*pow(max(dot(reflect(-sun,n),normalize(eye-pos)),0.),24.)*sh;
+if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.&&q.z<1.){sh=0.;float bias=max(.009,.016*(1.-diff));for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){float d=texture(shadow,q.xy+vec2(float(i),float(j))/shadowSize).r;sh+=q.z-bias<=d?1.:.48;}sh/=9.;}
+float hemi=.96+.04*n.y;vec3 lit=mat.rgb*(ambient*hemi+strength*diff*sh*sunColor)+vec3(.025)*pow(max(dot(reflect(-sun,n),normalize(eye-pos)),0.),24.)*sh;
 lit=mix(lit,mat.rgb,mat.a);lit=pow(max(lit,vec3(0.)),vec3(.88));float fog=smoothstep(16.,70.,distance(eye,pos));frag=vec4(mix(lit,sky,fog*.7),1.);}`;
 const DFS=`#version 300 es
 precision highp float;void main(){}`;

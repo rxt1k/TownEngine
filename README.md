@@ -1,19 +1,24 @@
-# TownEngine 1.0
-A local procedural 3D animation studio with an MCP control surface for generating original, editable short-form town stories. Designed around the supplied In This Town production skill, with original block-style characters and environments.
+# TownEngine 2.0
 
-**Start:** Node.js 22+, Chrome/Chromium/Edge and FFmpeg/FFprobe, then `npm start` and open http://127.0.0.1:4173. See CONNECT_MCP.md for detailed Windows/OpenCode setup.
+A local animation engine with three production workflows: Visual Studio, OpenCode MCP, and TownScript. An original block-character story-production toolkit guided by the supplied In This Town skill. No Roblox catalog assets, original channel voices, or copyrighted game sounds are bundled.
 
-## Included
-- 8 original procedural locations: street, cafe, home, school, park, shop, station, bedroom.
-- 8 reusable cast presets, 8 hair styles, 7 outfits, editable colors and scale, 26 actions and 26 expressions, 12 handheld/set props.
-- Articulated deterministic time-based posing, face expression and basic speaking animation, motion/yaw tracks, camera presets/moves, lighting moods, effects.
-- WebGL2 instanced rendering with directional shadows, editable local scene/project JSON, viewport and timeline, local background MP4 jobs, captions, placeholder speech and external audio tracks.
-- MCP JSON-RPC stdio tools; no npm install needed. OpenCode is separate.
-- Original demo project; review images, quality metrics and snapshots produced by the renderer.
-- Supplied MIT-licensed workflow documents in reference-skill; no third-party example videos or game assets included.
+## Start
+Extract, install Node.js 22+, Chrome/Edge/Chromium and FFmpeg/FFprobe, then `npm start` and open http://127.0.0.1:4173.
+Windows shortcut: start-windows.bat.
+For natural neural narration, install Python 3.11 and run **setup-voice-windows.bat** once (or python setup_voice.py). It installs Kokoro ONNX dependencies and model files from the official release. The download is large; it is not inside this ZIP. After setup, voice synthesis is local; no paid API needed. If unavailable, import authorized narration or render without it. Flite/SAPI remain optional legacy modes, never implicit.
+
+## New in V2
+- TownScript 1.0 compiler, editable script workspace, validate/compile/render buttons, downloadable .town source, CLI and MCP tools.
+- 36 original cast presets, 18 hairstyles, 17 outfits, blocky six-part proportions, simple readable faces, custom colors and clothing details.
+- 20 distinct sets, 24 props, 26 action types, 26 expressions and 7 lighting moods.
+- 26 original synthesized effects/ambience cues; timed audio mixing, audio import, sound audition and synchronized preview.
+- Natural Kokoro ONNX voice workflow, voice/speed settings and scene-duration guard. No default robotic TTS. Exact word timestamps can be imported; automatic alignment remains approximate.
+- Direct Download MP4 action in completed render jobs, alongside review stills and QA metrics.
 
 ## Files
-web/ browser rendering and studio; src/ project validation, server, MCP, audio and export; projects/ editable projects; examples/ demo; assets/ audio; outputs/ render jobs; CONNECT_MCP.md setup; TOOLS.md AI workflow.
- 
-## V1 limitations
-The original procedural stylized assets are not Roblox catalog avatars, licensed commercial 3D rigs, or realistic scanned environments. This is a purpose-built engine, not a general mesh editor: adding new sets/props requires editing source. Preview and final render need local Chrome/WebGL2 and FFmpeg. Local synthetic speech is basic and word timings are approximate; exact aligned words and authorized recorded speech can be imported. The timeline edits through inspector and JSON, not a full drag/drop nonlinear editor. No built-in AI model, video-generation service or cloud account. OpenCode integration is configured, not verified against an actual local OpenCode installation here. Rendering speed and quality depend on hardware and choreography; review every shot.
+TOWNSCRIPT.md language guide, CONNECT_MCP.md setup, TOOLS.md director workflow; examples/first-town.town; src/ compiler, backend and render; web/ editor and renderer; reference-skill/ supplied MIT-licensed workflow; assets/ imported audio; outputs/ videos.
+
+## Notes
+The procedural 3D assets are intentionally original and inspired by block-toy animation in general, not exact Roblox avatars or another creator's designs. No mesh/model importer in this version. SFX are short procedural effects instead of commercial game recordings. Voice model and OpenCode are separately installed. Neural generation is English-focused; speech tracking is estimated unless you supply aligned timestamps. Visual edits don't round-trip to TownScript. Full-resolution render speed depends on your hardware; use preview and review a scene first.
+
+The included demo project already has a Kokoro-generated narration MP3 and six sound cues; play it immediately after launch even before downloading the separate neural model.

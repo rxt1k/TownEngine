@@ -1,0 +1,15 @@
+{
+  "id": "job-1798365834759-b407f777",
+  "projectId": "story-1798365739484",
+  "type": "stills",
+  "revision": 2,
+  "created": "2026-12-27T10:03:54.761Z",
+  "state": "complete",
+  "percent": 100,
+  "result": {
+    "contactSheet": "C:\\Users\\DELL\\Downloads\\TownEngine\\outputs\\job-1798365834759-b407f777\\contact-sheet.png",
+    "frames": 14,
+    "metrics": "C:\\Users\\DELL\\Downloads\\TownEngine\\outputs\\job-1798365834759-b407f777\\stills.json"
+  },
+  "finished": "2026-12-27T10:04:02.377Z"
+}

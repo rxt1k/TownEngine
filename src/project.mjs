@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {ACTIONS,FACES,HAIR,OUTFITS,PROPS,MOODS,SHOTS,MOVES,EFFECTS,PLACES,CAST} from '../web/catalog.mjs';
+import {ACTIONS,FACES,HAIR,OUTFITS,PROPS,MOODS,SHOTS,MOVES,EFFECTS,PLACES,CAST,SFX} from '../web/catalog.mjs';
 export const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 export const PROJECTS=path.join(ROOT,'projects'),OUTPUTS=path.join(ROOT,'outputs'),ASSETS=path.join(ROOT,'assets');
 export const idOK=id=>typeof id==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(id);
@@ -12,7 +12,7 @@ const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const array=(x,max)=>Array.isArray(x)&&x.length<=max;
 const text=(x,max)=>typeof x==='string'&&x.length<=max;
 const member=(x,list)=>list.includes(x);
-export const emptyProject=(id,title=id)=>({version:1,id,title,revision:0,captionStyle:{enabled:true,uppercase:true,y:.75,size:.066,highlight:'#ffdd62'},cast:{...structuredClone(CAST)},scenes:[],words:[],audio:[],notes:''});
+export const emptyProject=(id,title=id)=>({version:1,id,title,revision:0,captionStyle:{enabled:true,uppercase:true,y:.75,size:.066,highlight:'#ffdd62'},cast:{...structuredClone(CAST)},scenes:[],words:[],audio:[],sfx:[],voice:{backend:'kokoro',voice:'am_michael',speed:1.03,lang:'en-us'},notes:''});
 export function validate(p){
  let errors=[],warnings=[];const need=(ok,msg)=>{if(!ok)errors.push(msg);return ok};
  if(!need(obj(p),'project must be an object'))return {errors,warnings};
@@ -39,6 +39,8 @@ export function validate(p){
  need(duration<=300,'project max 300 seconds');
  if(need(array(p.words,4000),'words array required')){let last=0;for(let w of p.words){need(obj(w)&&text(w.w,90)&&w.w.length&&num(w.s,0,duration)&&num(w.e,0,duration)&&w.e>w.s&&w.s>=last-.0001,'invalid/overlapping word: '+w?.w);last=w?.e??last}}
  if(need(array(p.audio,12),'audio array required'))for(let a of p.audio){need(obj(a)&&typeof a.file==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,180}\.(wav|mp3|m4a|ogg|flac|aac)$/i.test(a.file),'audio file must be basename in assets');need(num(a.start,0,duration),'invalid audio start');need(num(a.volume,0,2),'invalid audio volume')}
+ if(p.sfx!==undefined&&need(array(p.sfx,400),'sfx array max 400'))for(let e of p.sfx){need(obj(e)&&member(e.name,SFX)&&num(e.start,0,duration)&&num(e.volume,0,1),'invalid sfx event');need(e?.duration===undefined||num(e.duration,.05,60),'sfx duration .05–60s')}
+ if(p.voice!==undefined){let v=p.voice;need(obj(v),'voice settings required');if(obj(v)){need(member(v.backend,['kokoro','silent','external','flite','sapi']),'invalid voice backend');need(text(v.voice,50),'invalid voice name');need(num(v.speed,.65,1.45),'voice speed .65–1.45');need(member(v.lang,['en-us','en-gb']),'voice language en-us or en-gb')}}
  if(p.captionStyle!==undefined){let c=p.captionStyle;need(obj(c),'captionStyle object required');if(obj(c)){need(c.y===undefined||num(c.y,.55,.84),'caption y .55–.84');need(c.size===undefined||num(c.size,.035,.11),'caption size .035–.11');need(c.highlight===undefined||hex(c.highlight),'highlight must be hex')}}
  return {errors,warnings,duration};
 }

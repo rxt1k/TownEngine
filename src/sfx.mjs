@@ -1,0 +1,5 @@
+import fs from 'node:fs/promises';
+import {effectSamples,SFX_DURATION} from '../web/sfx.mjs';
+const SR=24000;
+export function wav(samples,sr=SR){let b=Buffer.alloc(44+samples.length*2);b.write('RIFF');b.writeUInt32LE(b.length-8,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(sr,24);b.writeUInt32LE(sr*2,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(samples.length*2,40);for(let i=0;i<samples.length;i++)b.writeInt16LE(Math.round(Math.max(-1,Math.min(1,samples[i]))*32767),44+i*2);return b}
+export async function mixSfx(project,file){let length=project.scenes.reduce((a,s)=>a+s.duration,0),all=project.sfx||[];if(!all.length)return null;let out=new Float32Array(Math.ceil(length*SR));for(let [i,e] of all.entries()){let at=Math.round(e.start*SR),dur=Math.min(e.duration||SFX_DURATION[e.name],length-e.start);if(dur<=0)continue;let s=effectSamples(e.name,dur,SR,197+i*31);for(let j=0;j<s.length&&at+j<out.length;j++)out[at+j]+=s[j]*e.volume}for(let i=0;i<out.length;i++)out[i]=Math.tanh(out[i]*.88);await fs.writeFile(file,wav(out));return file}

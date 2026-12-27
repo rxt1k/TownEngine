@@ -1,0 +1,576 @@
+[
+  {
+    "time": 0,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        7.13
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.12943819956599198,
+        "x": 0.5,
+        "y": 0.38564225375808514,
+        "front": true
+      }
+    ]
+  },
+  {
+    "time": 0.2,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        7.124543999999999
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.1295733917158525,
+        "x": 0.5,
+        "y": 0.3850683450371791,
+        "front": true
+      }
+    ]
+  },
+  {
+    "time": 0.25,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        7.121523437499999
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.12963056258522446,
+        "x": 0.5,
+        "y": 0.38499582211741074,
+        "front": true
+      }
+    ]
+  },
+  {
+    "time": 0.5,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        7.097062499999999
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.1300460901900448,
+        "x": 0.5,
+        "y": 0.38508256325012746,
+        "front": true
+      }
+    ]
+  },
+  {
+    "time": 0.75,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        7.058070312499999
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.13067249472083864,
+        "x": 0.5,
+        "y": 0.38577853884278424,
+        "front": true
+      }
+    ]
+  },
+  {
+    "time": 1,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        7.005999999999999
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.13151995087205098,
+        "x": 0.5,
+        "y": 0.38667768806381575,
+        "front": true
+      }
+    ]
+  },
+  {
+    "time": 1.25,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        6.9423046875
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.13261188815309657,
+        "x": 0.5,
+        "y": 0.3872330517513096,
+        "front": true
+      }
+    ]
+  },
+  {
+    "time": 1.5,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        6.8684375
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.13397178001913895,
+        "x": 0.5,
+        "y": 0.38694699746007244,
+        "front": true
+      }
+    ]
+  },
+  {
+    "time": 1.75,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        6.7858515625
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.13560950353137097,
+        "x": 0.5,
+        "y": 0.38554719649128205,
+        "front": true
+      }
+    ]
+  },
+  {
+    "time": 2,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        6.695999999999999
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.1375111750014885,
+        "x": 0.5,
+        "y": 0.383089825881651,
+        "front": true
+      }
+    ]
+  },
+  {
+    "time": 2.25,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        6.6003359375
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.1396357029932327,
+        "x": 0.5,
+        "y": 0.37995434218992463,
+        "front": true
+      }
+    ]
+  },
+  {
+    "time": 2.5,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        6.5003125
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.1419197557341736,
+        "x": 0.5,
+        "y": 0.3767279344136158,
+        "front": true
+      }
+    ]
+  },
+  {
+    "time": 2.75,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        6.3973828125
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.14429050793239315,
+        "x": 0.5,
+        "y": 0.37401374517308594,
+        "front": true
+      }
+    ]
+  },
+  {
+    "time": 3,
+    "scene": 0,
+    "place": "school",
+    "camera": {
+      "eye": [
+        0,
+        3.7,
+        6.292999999999999
+      ],
+      "target": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 48,
+      "shot": {
+        "start": 0,
+        "end": 6,
+        "size": "player",
+        "move": "push",
+        "focus": [
+          "actor-1"
+        ],
+        "angle": 0,
+        "why": "Establish location"
+      },
+      "adjusted": false,
+      "blocked": false
+    },
+    "visible": [
+      {
+        "id": "actor-1",
+        "visible": true,
+        "headShare": 0.14668273377386742,
+        "x": 0.5,
+        "y": 0.3722253105510005,
+        "front": true
+      }
+    ]
+  }
+]
